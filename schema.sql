@@ -7,3 +7,14 @@ CREATE TABLE categories (
  id INT AUTO_INCREMENT PRIMARY KEY,
  name VARCHAR(50) NOT NULL UNIQUE
 ) ENGINE=InnoDB;
+
+-- 1:M: satu kategori, banyak peralatan | one category, many items
+CREATE TABLE equipment (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ category_id INT NOT NULL,
+ code VARCHAR(20) NOT NULL UNIQUE,
+ name VARCHAR(100) NOT NULL,
+ quantity INT NOT NULL DEFAULT 0 CHECK (quantity >= 0),
+ FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
