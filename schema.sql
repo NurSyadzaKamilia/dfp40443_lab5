@@ -18,3 +18,10 @@ CREATE TABLE equipment (
  FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
+-- returned_at kekal NULL sehingga dipulangkan | stays NULL until returned
+CREATE TABLE loans (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ borrower_name VARCHAR(100) NOT NULL,
+ loan_date DATE NOT NULL,
+ returned_at DATETIME NULL
+) ENGINE=InnoDB;
