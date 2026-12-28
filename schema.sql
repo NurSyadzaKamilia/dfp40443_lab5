@@ -25,3 +25,13 @@ CREATE TABLE loans (
  loan_date DATE NOT NULL,
  returned_at DATETIME NULL
 ) ENGINE=InnoDB;
+
+-- M:N: jadual perantara loans dan equipment | junction table
+CREATE TABLE loan_items (
+ loan_id INT NOT NULL,
+ equipment_id INT NOT NULL,
+ quantity INT NOT NULL CHECK (quantity > 0),
+ PRIMARY KEY (loan_id, equipment_id),
+ FOREIGN KEY (loan_id) REFERENCES loans (id) ON DELETE CASCADE,
+ FOREIGN KEY (equipment_id) REFERENCES equipment (id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
