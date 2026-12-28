@@ -13,4 +13,8 @@ INSERT INTO equipment (category_id, code, name, quantity) VALUES
  (2, 'ELE-03', 'Raspberry Pi 4', 2),
  (3, 'MUL-01', 'Kamera DSLR', 2),
  (3, 'MUL-02', 'Mikrofon USB', 5);
-
+ 
+INSERT INTO loans (borrower_name, loan_date, returned_at) VALUES
+ ('Aina', '2026-12-01', '2026-12-03 10:00:00'),
+ ('Badrul', '2026-12-08', NULL),
+ ('Chong', '2026-12-10', NULL);
